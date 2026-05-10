@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Task Manager</title>
+
+  <!-- Ubuntu Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP BAR
+  ════════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-badge">T</div>
+      <div class="topbar-titles">
+        <span class="app-name">My Task Manager</span>
+        <span class="mantra">Fortune favours the bold</span>
+      </div>
+    </div>
+    <span class="current-section" id="sectionLabel">Dashboard</span>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT AREA
+  ════════════════════════════════════════════ -->
+  <main class="content" id="appContent">
+
+    <!-- ── DASHBOARD TAB ── -->
+    <section class="tab-panel active" id="tab-home">
+      <div class="greeting-block">
+        <h1 class="greeting-title" id="greetingText">Good Morning Baraka 👋</h1>
+        <p class="greeting-date" id="greetingDate"></p>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <div class="stat-number green" id="dashDone">0</div>
+          <div class="stat-label">Done Today</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-number amber" id="dashPending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <!-- Savings progress -->
+      <div class="card mb-16">
+        <div class="card-row">
+          <span class="card-heading blue">Savings Progress</span>
+          <span class="muted-text" id="dashSavingsPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dashSavingsBar" style="width:0%"></div>
+        </div>
+        <div class="card-row mt-8">
+          <span class="light-text" id="dashSavingsAmt">KSh 0</span>
+          <span class="muted-text" id="dashSavingsTarget">of KSh 0</span>
+        </div>
+      </div>
+
+      <!-- Today's tasks preview -->
+      <div class="card mb-16">
+        <div class="card-row">
+          <span class="card-heading blue">Today's Tasks</span>
+          <button class="link-btn" onclick="App.goTo('tasks')">See all →</button>
+        </div>
+        <div id="dashTasksPreview">
+          <p class="muted-text small">No tasks yet. Add some!</p>
+        </div>
+      </div>
+
+      <!-- Goals summary -->
+      <div class="card">
+        <span class="card-heading blue block mb-12">Goals Summary</span>
+        <div class="card-row mb-8">
+          <span class="muted-text small">Weekly</span>
+          <span class="badge purple" id="dashWeeklyCount">0 goals</span>
+        </div>
+        <div class="card-row mb-8">
+          <span class="muted-text small">Monthly</span>
+          <span class="badge green" id="dashMonthlyCount">0 goals</span>
+        </div>
+        <div class="card-row">
+          <span class="muted-text small">Yearly</span>
+          <span class="badge amber" id="dashYearlyCount">0 goals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TASKS TAB ── -->
+    <section class="tab-panel" id="tab-tasks">
+      <div class="section-header">
+        <h2 class="section-title">Daily Tasks</h2>
+        <p class="section-sub" id="taskSubtitle">0 pending · 0 completed</p>
+      </div>
+
+      <div class="input-row mb-20">
+        <input type="text" id="taskInput" class="text-input" placeholder="Add a new task…" />
+        <button class="btn-add" onclick="App.addTask()">+</button>
+      </div>
+
+      <p class="group-label" id="pendingLabel" style="display:none">Pending</p>
+      <div id="pendingList"></div>
+
+      <p class="group-label" id="completedLabel" style="display:none">Completed</p>
+      <div id="completedList"></div>
+
+      <p class="empty-state" id="taskEmpty">No tasks yet. Add your first task above!</p>
+    </section>
+
+    <!-- ── GOALS TAB ── -->
+    <section class="tab-panel" id="tab-goals">
+      <div class="section-header">
+        <h2 class="section-title">Goals</h2>
+        <p class="section-sub">Track your ambitions</p>
+      </div>
+
+      <!-- Weekly -->
+      <div class="card mb-16">
+        <p class="goal-type-label purple">◈ WEEKLY</p>
+        <div class="input-row mb-12">
+          <input type="text" id="weeklyInput" class="text-input dark" placeholder="Add weekly goal…" />
+          <button class="btn-add purple-btn" onclick="App.addGoal('weekly')">+</button>
+        </div>
+        <div id="weeklyList"><p class="muted-text small">No goals yet.</p></div>
+      </div>
+
+      <!-- Monthly -->
+      <div class="card mb-16">
+        <p class="goal-type-label green">◎ MONTHLY</p>
+        <div class="input-row mb-12">
+          <input type="text" id="monthlyInput" class="text-input dark" placeholder="Add monthly goal…" />
+          <button class="btn-add green-btn" onclick="App.addGoal('monthly')">+</button>
+        </div>
+        <div id="monthlyList"><p class="muted-text small">No goals yet.</p></div>
+      </div>
+
+      <!-- Yearly -->
+      <div class="card">
+        <p class="goal-type-label amber">⟡ YEARLY</p>
+        <div class="input-row mb-12">
+          <input type="text" id="yearlyInput" class="text-input dark" placeholder="Add yearly goal…" />
+          <button class="btn-add amber-btn" onclick="App.addGoal('yearly')">+</button>
+        </div>
+        <div id="yearlyList"><p class="muted-text small">No goals yet.</p></div>
+      </div>
+    </section>
+
+    <!-- ── SAVINGS TAB ── -->
+    <section class="tab-panel" id="tab-savings">
+      <div class="section-header">
+        <h2 class="section-title">Savings</h2>
+        <p class="section-sub">Stay on track financially</p>
+      </div>
+
+      <!-- Target card -->
+      <div class="card mb-16">
+        <div class="card-row mb-14">
+          <span class="card-heading blue">Savings Target</span>
+          <button class="link-btn" id="editTargetBtn" onclick="App.toggleTargetEdit()">Edit</button>
+        </div>
+
+        <div id="targetEditForm" style="display:none" class="input-row">
+          <input type="number" id="targetInput" class="text-input dark" placeholder="Target amount" />
+          <button class="btn-add" onclick="App.setTarget()">Set</button>
+        </div>
+
+        <div id="targetDisplay">
+          <div class="stats-grid three mb-14">
+            <div class="mini-stat">
+              <div class="mini-label">Saved</div>
+              <div class="mini-value green" id="savingSaved">KSh 0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">Target</div>
+              <div class="mini-value blue" id="savingTarget">KSh 0</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-label">Left</div>
+              <div class="mini-value amber" id="savingLeft">KSh 0</div>
+            </div>
+          </div>
+          <div class="card-row mb-8">
+            <span class="muted-text small">Progress</span>
+            <span class="blue fw-700" id="savingPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="savingBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add savings -->
+      <div class="card mb-16">
+        <p class="card-heading blue mb-12">Add Savings</p>
+        <input type="number" id="savingAmtInput" class="text-input full mb-8" placeholder="Amount (KSh)" />
+        <input type="text" id="savingNoteInput" class="text-input full mb-12" placeholder="Note (optional)" />
+        <button class="btn-primary full" onclick="App.addSaving()">+ Add Amount</button>
+      </div>
+
+      <!-- History -->
+      <div class="card" id="historyCard" style="display:none">
+        <p class="card-heading blue mb-12">Savings History</p>
+        <div id="savingsHistory"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="footer">
+    <span>Designed by <strong>Baraka</strong></span>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       BOTTOM NAVIGATION
+  ════════════════════════════════════════════ -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="App.goTo('home')">
+      <span class="nav-icon">⌂</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" id="nav-tasks" onclick="App.goTo('tasks')">
+      <span class="nav-icon">✓</span>
+      <span class="nav-label">Tasks</span>
+    </button>
+    <button class="nav-btn" id="nav-goals" onclick="App.goTo('goals')">
+      <span class="nav-icon">◎</span>
+      <span class="nav-label">Goals</span>
+    </button>
+    <button class="nav-btn" id="nav-savings" onclick="App.goTo('savings')">
+      <span class="nav-icon">◈</span>
+      <span class="nav-label">Savings</span>
+    </button>
+  </nav>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+
+</body>
+</html>
